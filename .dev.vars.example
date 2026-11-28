@@ -1,0 +1,6 @@
+ADMIN_API_TOKEN=replace-with-a-long-random-secret
+INEGI_TOKEN=replace-with-your-inegi-denue-token
+# ALLOWED_ORIGIN is intentionally unset in v0.1. Do not expose ADMIN_API_TOKEN in a browser.
+
+# Keep false until Meta terms and field-level retention are reviewed.
+META_OBSERVATION_RETENTION_APPROVED=false

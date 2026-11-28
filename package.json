@@ -1,0 +1,23 @@
+{
+  "name": "nodaltra-core",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create nodaltra-core-db",
+    "db:migrate:local": "wrangler d1 migrations apply nodaltra-core-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply nodaltra-core-db --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.169.0"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

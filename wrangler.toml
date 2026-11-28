@@ -1,0 +1,38 @@
+name = "nodaltra-core"
+main = "src/index.ts"
+compatibility_date = "2026-11-28"
+workers_dev = true
+
+# 1) Create the database with: npx wrangler d1 create nodaltra-core-db
+# 2) Replace REPLACE_WITH_D1_DATABASE_ID with the returned database_id.
+[[d1_databases]]
+binding = "DB"
+database_name = "nodaltra-core-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Create these queues before deploying the worker:
+# npx wrangler queues create nodaltra-discovery
+# npx wrangler queues create nodaltra-discovery-dlq
+[[queues.producers]]
+binding = "DISCOVERY_QUEUE"
+queue = "nodaltra-discovery"
+
+[[queues.consumers]]
+queue = "nodaltra-discovery"
+max_batch_size = 5
+max_batch_timeout = 5
+max_retries = 5
+dead_letter_queue = "nodaltra-discovery-dlq"
+
+[vars]
+APP_ENV = "production"
+# Set this to the exact origin of the private admin interface when it exists.
+# ALLOWED_ORIGIN = "https://your-admin.pages.dev"
+
+[observability]
+enabled = true
+
+
+[triggers]
+crons = ["*/10 * * * *"]
